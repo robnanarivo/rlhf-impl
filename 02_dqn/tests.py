@@ -1,8 +1,24 @@
 import gymnasium as gym
 import numpy as np
 import torch as t
-from part1_intro_to_rl.utils import set_global_seeds
-from part21_dqn.utils import make_env
+import sys
+import importlib.util as _ilu
+from pathlib import Path
+_this_dir = Path(__file__).resolve().parent
+for _p in [str(_this_dir), str(_this_dir.parent)]:
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+def _load_local_module(name, path):
+    _spec = _ilu.spec_from_file_location(name, path)
+    _mod = _ilu.module_from_spec(_spec); sys.modules[name] = _mod; _spec.loader.exec_module(_mod)
+    return _mod
+
+_dqn_utils = _load_local_module("dqn_tests_utils", str(_this_dir / "utils.py"))
+make_env = _dqn_utils.make_env
+
+_rl_basics_utils = _load_local_module("rl_basics_utils_for_tests", str(_this_dir.parent / "01_rl_basics" / "utils.py"))
+set_global_seeds = _rl_basics_utils.set_global_seeds
 
 device = t.device(
     "mps" if t.backends.mps.is_available() else "cuda" if t.cuda.is_available() else "cpu"
@@ -24,7 +40,7 @@ def get_steps(obj):
         raise Exception(f"Object {obj} has neither a `step` nor a `steps` attribute.")
 
 def test_linear_schedule(my_linear_schedule):
-    from part21_dqn.solutions import linear_schedule
+    from solutions import linear_schedule
 
     expected = t.tensor(
         [
@@ -137,7 +153,7 @@ def test_linear_schedule(my_linear_schedule):
 
 
 def test_epsilon_greedy_policy(my_epsilon_greedy_policy):
-    from part21_dqn.solutions import QNetwork, epsilon_greedy_policy
+    from solutions import QNetwork, epsilon_greedy_policy
 
     envs = gym.vector.SyncVectorEnv(
         [
@@ -199,7 +215,7 @@ def test_epsilon_greedy_policy(my_epsilon_greedy_policy):
 # %%
 
 def test_agent(DQNAgent):
-    from part21_dqn.solutions import (
+    from solutions import (
         DQNArgs,
         QNetwork,
         ReplayBuffer,

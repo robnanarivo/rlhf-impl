@@ -27,5 +27,8 @@ env/
 # Weights & Biases
 wandb/
 
+# Generated videos
+videos/
+
 # Environment / secrets
 .env

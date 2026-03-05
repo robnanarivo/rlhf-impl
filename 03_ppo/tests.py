@@ -4,7 +4,17 @@ import itertools
 import gymnasium as gym
 import numpy as np
 import torch as t
-from part1_intro_to_rl.utils import set_global_seeds
+import sys
+from pathlib import Path
+_this_dir = Path(__file__).resolve().parent
+for _p in [str(_this_dir), str(_this_dir.parent)]:
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location("rl_basics_utils", str(_this_dir.parent / "01_rl_basics" / "utils.py"))
+_mod = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_mod)
+set_global_seeds = _mod.set_global_seeds
 from torch import nn
 from torch.distributions.categorical import Categorical
 
@@ -49,7 +59,7 @@ def test_get_actor_and_critic(get_actor_and_critic, mode="classic-control"):
         assert value.shape == (num_envs, 1), f"value.shape = {value.shape}"
 
     elif mode == "classic-control":
-        import part3_ppo.solutions as solutions
+        import solutions
 
         envs = gym.vector.SyncVectorEnv(
             [make_env("CartPole-v1", i, i, False, "test-run") for i in range(4)]
@@ -74,7 +84,7 @@ def test_get_actor_and_critic(get_actor_and_critic, mode="classic-control"):
                 t.testing.assert_close(param.pow(2).sum().cpu(), t.tensor(0.0))
 
     elif mode == "mujoco":
-        import part3_ppo.solutions as solutions
+        import solutions
 
         envs = gym.vector.SyncVectorEnv(
             [make_env("Hopper-v3", i, i, False, "test-run") for i in range(4)]
@@ -112,7 +122,7 @@ def test_minibatch_indexes(minibatch_indexes):
 
 
 def test_compute_advantages_single(compute_advantages, dones_false, single_env, device, verbose):
-    import part3_ppo.solutions as solutions
+    import solutions
 
     if verbose:
         print(
@@ -167,7 +177,7 @@ def test_compute_advantages(compute_advantages):
 
 
 def test_ppo_agent(my_PPOAgent):
-    from part3_ppo.solutions import PPOAgent, PPOArgs, ReplayMemory, get_actor_and_critic
+    from solutions import PPOAgent, PPOArgs, ReplayMemory, get_actor_and_critic
 
     NUM_STEPS = 500
 
@@ -272,7 +282,7 @@ Make sure you're compute values in inference mode, by passing `self.next_obs` in
 
 
 def test_calc_clipped_surrogate_objective(calc_clipped_surrogate_objective):
-    import part3_ppo.solutions as solutions
+    import solutions
 
     minibatch = 3
     num_actions = 4
@@ -299,7 +309,7 @@ def test_calc_clipped_surrogate_objective(calc_clipped_surrogate_objective):
 
 
 def test_calc_value_function_loss(calc_value_function_loss):
-    import part3_ppo.solutions as solutions
+    import solutions
 
     critic = nn.Sequential(nn.Linear(3, 4), nn.ReLU())
     mb_obs = t.randn(5, 3)
@@ -332,7 +342,7 @@ def test_calc_entropy_bonus(calc_entropy_bonus):
 
 
 def test_ppo_scheduler(my_PPOScheduler):
-    import part3_ppo.solutions as solutions
+    import solutions
 
     args = solutions.PPOArgs()
     envs = gym.vector.SyncVectorEnv(

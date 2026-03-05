@@ -5,11 +5,11 @@ import torch.nn as nn
 from typing import Callable
 from transformer_lens.hook_points import HookPoint
 
-from part4_rlhf.solutions import HookedTransformerWithValueHead
+from solutions import HookedTransformerWithValueHead
 
 def testing_lora(Lora):
     
-    from part4_rlhf.solutions import Lora as Lora_solution
+    from solutions import Lora as Lora_solution
     
     test_lora = Lora(n_inst=3, d_in=7, d_out=13, rank=2)
     assert sum(p.numel() for p in test_lora.parameters()) == 3 * (7 * 2 + 2 * 13)
@@ -31,8 +31,8 @@ def testing_lora(Lora):
     
 def testing_lora_hooks(LoraHooks):
     
-    from part4_rlhf.solutions import Lora
-    from part4_rlhf.solutions import LoraHooks as LoraHooks_solution
+    from solutions import Lora
+    from solutions import LoraHooks as LoraHooks_solution
     
     @dataclass
     class Config:

@@ -63,7 +63,7 @@ def sum_rewards(rewards: list[int], gamma: float = 1):
 
 
 def arg_help(args, print_df=False):
-    from part3_ppo.solutions import ARG_HELP_STRINGS, PPOArgs
+    from solutions import ARG_HELP_STRINGS, PPOArgs
 
     """Prints out a nicely displayed list of arguments, their default values, and what they mean."""
     if args is None:
