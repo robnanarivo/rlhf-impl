@@ -1,5 +1,7 @@
 # Reinforcement Learning to RLHF: From First Principles
 
+> **Note:** This repo is adapted from my solutions for the [ARENA](https://www.arena.education/) course (Chapter 2: RL). My original ARENA solutions can be found [here](https://github.com/robnanarivo/ARENA_3.0/tree/main/chapter2_rl). The notebooks have been cleaned up and restructured as a standalone repository.
+
 An end-to-end implementation of the reinforcement learning stack that powers modern language model alignment. The project progresses from tabular RL through deep RL to full RLHF fine-tuning of transformer language models, with each module building on the previous one.
 
 The final module implements three distinct approaches to aligning language models with human preferences: PPO-based RLHF, LoRA-accelerated RLHF, and GRPO (Group Relative Policy Optimization).
